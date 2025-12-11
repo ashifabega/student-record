@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record System</title>
+</head>
+<body>
+    <h1>Student Records</h1>
+
+    <h2>Add Student</h2>
+    <form action="/add" method="POST">
+        Roll: <input type="text" name="roll" required><br>
+        Name: <input type="text" name="name" required><br>
+        Marks: <input type="text" name="marks" required><br>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>All Students</h2>
+    <table border="1">
+        <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Actions</th>
+        </tr>
+        {% for roll, student in students.items() %}
+        <tr>
+            <td>{{ roll }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.marks }}</td>
+            <td>
+                <a href="/update/{{ roll }}">Update</a> |
+                <a href="/delete/{{ roll }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
